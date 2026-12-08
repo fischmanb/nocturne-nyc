@@ -79,11 +79,23 @@ function initMap() {
   if (typeof L === "undefined") return;
   map = L.map("map", { center: [40.728, -73.992], zoom: 13, zoomControl: false });
   L.control.zoom({ position: "topright" }).addTo(map);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    subdomains: "abcd",
-    maxZoom: 19
-  }).addTo(map);
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Tiles &copy; Esri",
+      maxNativeZoom: 16,
+      maxZoom: 19
+    }
+  ).addTo(map);
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "",
+      maxNativeZoom: 16,
+      maxZoom: 19,
+      opacity: 0.88
+    }
+  ).addTo(map);
 }
 
 function renderOnboarding() {
